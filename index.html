@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yard Control - Parking Visibility</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #111;
+        color: white;
+        margin: 0;
+        padding: 30px;
+      }
+
+      h1 {
+        color: gold;
+        margin-bottom: 10px;
+      }
+
+      .stats,
+      .legend {
+        margin-bottom: 20px;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+        align-items: start;
+      }
+
+      .yard-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 120px);
+        gap: 12px;
+      }
+
+      .spot {
+        border-radius: 10px;
+        padding: 14px;
+        text-align: center;
+        font-weight: bold;
+        border: 1px solid #333;
+      }
+
+      .spot-code {
+        font-size: 20px;
+        margin-bottom: 8px;
+      }
+
+      .empty {
+        background-color: #14532d;
+      }
+
+      .occupied {
+        background-color: #7f1d1d;
+      }
+
+      .reserved {
+        background-color: #facc15;
+      }
+
+      .panel {
+        background: #1c1c1c;
+        border: 1px solid #333;
+        border-radius: 10px;
+        padding: 20px;
+      }
+
+      .panel h2 {
+        margin-top: 0;
+        color: gold;
+      }
+
+      label {
+        display: block;
+        margin-top: 12px;
+        margin-bottom: 6px;
+      }
+
+      input,
+      select,
+      button {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: none;
+        margin-bottom: 10px;
+        font-size: 14px;
+      }
+
+      button {
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .assign-btn {
+        background-color: gold;
+        color: black;
+      }
+
+      .clear-btn {
+        background-color: #444;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Yard Control – Parking Visibility</h1>
+
+    <div class="stats">
+      <strong>Total Spots:</strong> 12 | <strong>Occupied:</strong> 6 |
+      <strong>Empty:</strong> 5 | <strong>Reserved:</strong> 1
+    </div>
+
+    <div class="legend">
+      <strong>Legend:</strong>
+      Green = Empty | Red = Occupied | Yellow = Reserved
+    </div>
+
+    <div class="layout">
+      <div class="yard-grid">
+        <div class="spot occupied">
+          <div class="spot-code">206</div>
+          TRK421
+        </div>
+        <div class="spot empty">
+          <div class="spot-code">205</div>
+          Empty
+        </div>
+        <div class="spot occupied">
+          <div class="spot-code">508</div>
+          TRK778
+        </div>
+        <div class="spot empty">
+          <div class="spot-code">509</div>
+          Empty
+        </div>
+
+        <div class="spot empty">
+          <div class="spot-code">208</div>
+          Empty
+        </div>
+        <div class="spot occupied">
+          <div class="spot-code">207</div>
+          TRK552
+        </div>
+        <div class="spot empty">
+          <div class="spot-code">510</div>
+          Empty
+        </div>
+        <div class="spot occupied">
+          <div class="spot-code">511</div>
+          TRK990
+        </div>
+
+        <div class="spot occupied">
+          <div class="spot-code">210</div>
+          TRK801
+        </div>
+        <div class="spot empty">
+          <div class="spot-code">209</div>
+          Empty
+        </div>
+        <div class="spot reserved">
+          <div class="spot-code">512</div>
+          Reserved
+        </div>
+        <div class="spot occupied">
+          <div class="spot-code">513</div>
+          TRK615
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Assign / Clear Spot</h2>
+
+        <label for="unit">Unit Number</label>
+        <input id="unit" type="text" placeholder="Enter truck number" />
+
+        <label for="spot">Spot</label>
+        <select id="spot">
+          <option>206</option>
+          <option>205</option>
+          <option>508</option>
+          <option>509</option>
+          <option>208</option>
+          <option>207</option>
+          <option>510</option>
+          <option>511</option>
+          <option>210</option>
+          <option>209</option>
+          <option>512</option>
+          <option>513</option>
+        </select>
+
+        <label for="status">Status</label>
+        <select id="status">
+          <option>Occupied</option>
+          <option>Empty</option>
+          <option>Reserved</option>
+        </select>
+
+        <button class="assign-btn">Assign Spot</button>
+        <button class="clear-btn">Clear Spot</button>
+      </div>
+    </div>
+  </body>
+</html>
